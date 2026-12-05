@@ -78,9 +78,6 @@ class Parser:
         else:
             raise ValueError(f"unknown directive '{key}'")
 
-    # ------------------------------------------------------------------
-    # Step 2: small helpers (numbers and [metadata])
-    # ------------------------------------------------------------------
     @staticmethod
     def integer(text: str, field: str) -> int:
         """Convert text to an int. Accept '5', '+5' and '-5' only."""
@@ -131,9 +128,6 @@ class Parser:
             tags[key] = value
         return tags
 
-    # ------------------------------------------------------------------
-    # Step 3: zones
-    # ------------------------------------------------------------------
     def parse_zone(self, key: str, value: str, data: MapData) -> None:
         """Check one zone line and store the zone in data."""
         # "roof1 3 4 [color=red]" -> ["roof1", "3", "4", "[color=red]"]
@@ -184,9 +178,6 @@ class Parser:
         elif key == "end_hub":
             data.end = name
 
-    # ------------------------------------------------------------------
-    # Step 4: connections
-    # ------------------------------------------------------------------
     def parse_connection(self, value: str, data: MapData,
                          seen_links: set[frozenset[str]]) -> None:
         """Check one connection line and store it in data."""
